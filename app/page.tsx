@@ -5,6 +5,129 @@ import { ArrowUpRight, Check, ChevronDown, Menu, Phone, ShieldCheck, Wallet, Zap
 
 const phone = '+998 95 808 45 25';
 
+
+function DriverApplicationForm() {
+  const [name, setName] = useState("");
+  const [phoneNumber, setPhoneNumber] = useState("");
+  const [car, setCar] = useState("");
+  const [year, setYear] = useState("");
+  const [color, setColor] = useState("");
+const [plate, setPlate] = useState("");
+  const [message, setMessage] = useState("");
+  const [status, setStatus] = useState("");
+
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setStatus("Yuborilmoqda...");
+
+    try {
+      const response = await fetch("/api/telegram", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name,
+          phone: phoneNumber,
+          car,
+          year,
+          color,
+          plate,
+          message,
+        }),
+      });
+
+      if (!response.ok) throw new Error("Xatolik");
+
+      setStatus("Arizangiz yuborildi! Tez orada bog‘lanamiz.");
+      setName("");
+      setPhoneNumber("");
+      setCar("");
+      setYear("");
+      setColor("");
+      setPlate("");
+      setMessage("");
+    } catch {
+      setStatus("Yuborishda xatolik. Qayta urinib ko‘ring.");
+    }
+  }
+
+  return (
+    <form
+  onSubmit={handleSubmit}
+  style={{
+    display: "grid",
+    gridTemplateColumns: "1fr",
+    gap: 16,
+    width: "100%",
+    maxWidth: 460,
+  }}
+>
+      <input
+  className="form-input"
+  required
+  placeholder="Ism familiya"
+  value={name}
+  onChange={(e) => setName(e.target.value)}
+/>
+      <input
+  className="form-input"
+  required
+  type="tel"
+  placeholder="Telefon raqam"
+  value={phoneNumber}
+  onFocus={() => {
+    if (!phoneNumber) setPhoneNumber("+998 ");
+  }}
+  onChange={(e) => {
+    const value = e.target.value;
+    setPhoneNumber(
+      value.startsWith("+998")
+        ? value
+        : "+998 " + value.replace(/^\+?998\s*/, "")
+    );
+  }}
+/>
+      <input
+  className="form-input"
+  placeholder="Avtomobil modeli"
+  value={car}
+  onChange={(e) => setCar(e.target.value)}
+/>
+      <input
+  className="form-input"
+  placeholder="Ishlab chiqarilgan yili"
+  value={year}
+  onChange={(e) => setYear(e.target.value)}
+/>
+
+<input
+  className="form-input"
+  placeholder="Rangi"
+  value={color}
+  onChange={(e) => setColor(e.target.value)}
+/>
+
+<input
+  className="form-input"
+  placeholder="Davlat raqami"
+  value={plate}
+  onChange={(e) => setPlate(e.target.value)}
+/>
+
+<textarea
+  className="form-input form-textarea"
+  placeholder="Qo‘shimcha izoh"
+  value={message}
+  onChange={(e) => setMessage(e.target.value)}
+/>
+      <button className="form-submit" type="submit">
+  Ariza yuborish
+</button>
+      {status && <p>{status}</p>}
+    </form>
+  );
+}
+
+
 export default function Home() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [daily, setDaily] = useState(300000);
@@ -52,7 +175,7 @@ export default function Home() {
 
       <section className="calculator section" id="calculator"><div className="calc-copy"><span className="eyebrow">DAROMADINGIZNI HISOBLANG</span><h2>Rejangizni<br/><em>hisoblab ko‘ring.</em></h2><p>Kunlik tushum va ish kunlarini kiriting. Bu taxminiy hisob-kitob bo‘lib, haqiqiy daromad xarajatlar va buyurtmalarga bog‘liq.</p></div><div className="calc-panel"><label>Kunlik tushum <b>{money(daily)}</b></label><input type="range" min="100000" max="1000000" step="25000" value={daily} onChange={e=>setDaily(Number(e.target.value))}/><div className="range-labels"><span>100 ming</span><span>1 mln</span></div><label className="days-label">Oyda ishlaydigan kun <b>{days} kun</b></label><input type="range" min="1" max="31" value={days} onChange={e=>setDays(Number(e.target.value))}/><div className="calc-result"><span>Taxminiy oylik tushum</span><strong>{money(monthly)}</strong><div><span>1% komissiya:</span><b>{money(monthly*.01)}</b></div></div></div></section>
 
-      <section className="join section" id="join"><div><span className="eyebrow dark-eyebrow">BIRINCHI QADAMNI QO‘YING</span><h2>TAXI HALOL bilan<br/><em>yo‘lingizni boshlang.</em></h2><p>Hamkorlik bo‘yicha ma’lumot olish uchun biz bilan bog‘laning.</p><a className="btn btn-dark" href={`tel:${phone.replaceAll(' ','')}`}><Phone size={17}/> {phone}</a></div><div className="join-mark"><span>TH</span><b>TAXI HALOL</b><small>ISHONCHLI HAMKOR</small></div></section>
+      <section className="join section" id="join"><div><span className="eyebrow dark-eyebrow">BIRINCHI QADAMNI QO‘YING</span><h2>TAXI HALOL bilan<br/><em>yo‘lingizni boshlang.</em></h2><p>Hamkorlik bo‘yicha ma’lumot olish uchun biz bilan bog‘laning.</p><DriverApplicationForm /></div><div className="join-mark"><span>TH</span><b>TAXI HALOL</b><small>ISHONCHLI HAMKOR</small></div></section>
 
       <footer className="footer"><a className="brand footer-brand" href="#top"><span className="brand-mark">TH</span><span>TAXI <b>HALOL</b><small>ISHONCHLI HAMKOR</small></span></a><span>© {new Date().getFullYear()} TAXI HALOL. Barcha huquqlar himoyalangan.</span><a href={`tel:${phone.replaceAll(' ','')}`}>{phone}</a></footer>
     </main>
