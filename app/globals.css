@@ -384,3 +384,15 @@
 .location-section + .location-section .location-link {
   margin-top: 60px;
 }
+
+@media (max-width: 700px) {
+  .location-card {
+    grid-template-columns: 1fr !important;
+    padding: 22px !important;
+  }
+
+  .location-card > * {
+    width: 100%;
+    min-width: 0;
+  }
+}
