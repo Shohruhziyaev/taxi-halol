@@ -300,12 +300,14 @@ export default function Home() {
           (position) => {
             const lat = position.coords.latitude;
             const lon = position.coords.longitude;
+            
             window.open(
               `https://yandex.uz/maps/?rtext=${lat},${lon}~41.313477,69.329789&rtt=auto`,
               "_blank"
             );
           },
           () => alert("Joylashuvni aniqlashga ruxsat bering."),
+          
           { enableHighAccuracy: true }
         );
       }}
