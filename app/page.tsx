@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import { ArrowUpRight, Check, ChevronDown, Menu, Phone, ShieldCheck, Wallet, Zap, X } from 'lucide-react';
+import Image from 'next/image';
 
 const phone = '+998 95 808 45 25';
 
@@ -137,8 +138,17 @@ export default function Home() {
 
   return (
     <main>
-      <header className="header">
-        <a className="brand" href="#top" aria-label="TAXI HALOL bosh sahifa"><span className="brand-mark">TH</span><span>TAXI <b>HALOL</b><small>ISHONCHLI HAMKOR</small></span></a>
+      <header className="header"><a className="brand" href="#top" aria-label="TAXI HALOL bosh sahifa">
+  <Image
+  src="/logo.png"
+  alt="TAXI HALOL"
+  width={150}
+  height={60}
+  priority
+  className="logo-image"
+  style={{ objectFit: "contain" }}
+/>
+</a>
         <nav className={mobileOpen ? 'nav nav-open' : 'nav'}>
           <a href="#about" onClick={() => setMobileOpen(false)}>Biz haqimizda</a>
           <a href="#benefits" onClick={() => setMobileOpen(false)}>Afzalliklar</a>
@@ -175,9 +185,154 @@ export default function Home() {
 
       <section className="calculator section" id="calculator"><div className="calc-copy"><span className="eyebrow">DAROMADINGIZNI HISOBLANG</span><h2>Rejangizni<br/><em>hisoblab ko‘ring.</em></h2><p>Kunlik tushum va ish kunlarini kiriting. Bu taxminiy hisob-kitob bo‘lib, haqiqiy daromad xarajatlar va buyurtmalarga bog‘liq.</p></div><div className="calc-panel"><label>Kunlik tushum <b>{money(daily)}</b></label><input type="range" min="100000" max="1000000" step="25000" value={daily} onChange={e=>setDaily(Number(e.target.value))}/><div className="range-labels"><span>100 ming</span><span>1 mln</span></div><label className="days-label">Oyda ishlaydigan kun <b>{days} kun</b></label><input type="range" min="1" max="31" value={days} onChange={e=>setDays(Number(e.target.value))}/><div className="calc-result"><span>Taxminiy oylik tushum</span><strong>{money(monthly)}</strong><div><span>1% komissiya:</span><b>{money(monthly*.01)}</b></div></div></div></section>
 
+      
+<section className="location-section" id="location">
+  <div className="location-container">
+    <div className="location-card">
+      <div className="location-info">
+        <span className="location-label">BIZNING MANZIL</span>
+        <h2>Yunusobod ofis</h2>
+        <p>
+          TAXI HALOL jamoasi sizni kutmoqda.
+          Biz bilan hamkorlikni boshlash uchun ofisimizga tashrif buyuring.
+        </p>
+        <div className="location-address">
+          <span>📍</span>
+          <p>
+            Toshkent shahri, Yunusobod tumani, 5-mavze, 3.
+            </p>
+          </div>
+<div className="location-contact">
+  <div className="location-contact-item">
+    <span>🕒</span>
+    <p><strong>Ish vaqti:</strong> Har kuni, 24 soat</p>
+  </div>
+
+  <div className="location-contact-item">
+    <span>📞</span>
+    <p>
+      <strong>Telefon:</strong>{" "}
+      <a href={`tel:${phone.replace(/\s/g, "")}`}>
+        {phone}
+      </a>
+    </p>
+  </div>
+</div>
+
+        </div>
+        <button
+  className="location-link"
+  type="button"
+  onClick={() => {
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        const lat = position.coords.latitude;
+        const lon = position.coords.longitude;
+
+        window.open(
+          `https://yandex.uz/maps/?rtext=${lat},${lon}~41.363170,69.274869&rtt=auto`,
+          "_blank"
+        );
+      },
+      () => {
+        alert("Joylashuvni aniqlashga ruxsat bering.");
+      },
+      { enableHighAccuracy: true }
+    );
+  }}
+>
+  Marshrut tuzish →
+</button>
+      
+      <div className="location-map">
+        
+
+<iframe
+  title="TAXI HALOL Yandex Maps"
+  src="https://yandex.uz/map-widget/v1/?ll=69.274869%2C41.363170&z=17&pt=69.274869%2C41.363170%2Cpm2rdm"
+  width="100%"
+  height="280"
+  frameBorder="0"
+  allowFullScreen
+  loading="lazy"
+/>
+
+
+      </div>
+     </div>
+    </div>
+</section>
+<section className="location-section">
+  <div className="location-container">
+    <div className="location-card">
+  <div className="location-info">
+    <span className="location-label">BIZNING MANZIL</span>
+    <h2>Yashnabod ofis</h2>
+    <p>
+      TAXI HALOL jamoasi sizni kutmoqda.
+      Biz bilan hamkorlikni boshlash uchun ofisimizga tashrif buyuring.
+    </p>
+
+    <div className="location-address">
+      <span>📍</span>
+      <p>Toshkent shahri, Parkent ko‘chasi, 6/7.</p>
+    </div>
+
+    <div className="location-contact">
+      <div className="location-contact-item">
+        <span>🕒</span>
+        <p><strong>Ish vaqti:</strong> Har kuni, 08:00 - 22:00</p>
+      </div>
+      <div className="location-contact-item">
+        <span>📞</span>
+        <p>
+          <strong>Telefon:</strong>{" "}
+          <a href="tel:+998948704525">+998 94 870 45 25</a>
+        </p>
+      </div>
+    </div>
+
+    <button
+      className="location-link"
+      type="button"
+      onClick={() => {
+        navigator.geolocation.getCurrentPosition(
+          (position) => {
+            const lat = position.coords.latitude;
+            const lon = position.coords.longitude;
+            window.open(
+              `https://yandex.uz/maps/?rtext=${lat},${lon}~41.313477,69.329789&rtt=auto`,
+              "_blank"
+            );
+          },
+          () => alert("Joylashuvni aniqlashga ruxsat bering."),
+          { enableHighAccuracy: true }
+        );
+      }}
+    >
+      Marshrut tuzish →
+    </button>
+  </div>
+
+  <div className="location-map">
+    <iframe
+      title="TAXI HALOL Parkent Maps"
+      src="https://yandex.uz/map-widget/v1/?ll=69.329789%2C41.313477&z=17&pt=69.329789%2C41.313477%2Cpm2rdm"
+      width="100%"
+      height="280"
+      frameBorder="0"
+      allowFullScreen
+      loading="lazy"
+    />
+     </div>
+     </div>
+    </div>
+</section>
       <section className="join section" id="join"><div><span className="eyebrow dark-eyebrow">BIRINCHI QADAMNI QO‘YING</span><h2>TAXI HALOL bilan<br/><em>yo‘lingizni boshlang.</em></h2><p>Hamkorlik bo‘yicha ma’lumot olish uchun biz bilan bog‘laning.</p><DriverApplicationForm /></div><div className="join-mark"><span>TH</span><b>TAXI HALOL</b><small>ISHONCHLI HAMKOR</small></div></section>
 
       <footer className="footer"><a className="brand footer-brand" href="#top"><span className="brand-mark">TH</span><span>TAXI <b>HALOL</b><small>ISHONCHLI HAMKOR</small></span></a><span>© {new Date().getFullYear()} TAXI HALOL. Barcha huquqlar himoyalangan.</span><a href={`tel:${phone.replaceAll(' ','')}`}>{phone}</a></footer>
     </main>
+
+
   );
 }

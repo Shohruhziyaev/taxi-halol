@@ -1,21 +1,41 @@
 
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { supabase } from "@/utils/supabase/client";
 
 type Driver = {
+  id: number;
   name: string;
   phone: string;
-  car: string;
+  car_model: string;
 };
 
 export default function DriversPage() {
   const [drivers, setDrivers] = useState<Driver[]>([]);
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
-  const [car, setCar] = useState("");
+  const [car_model, setCar] = useState("");
 
-  function addDriver(e: React.FormEvent<HTMLFormElement>) {
+  useEffect(() => {
+  async function loadDrivers() {
+    const { data, error } = await supabase
+      .from("drivers")
+      .select("*")
+      .order("id", { ascending: false });
+
+    if (error) {
+      console.error("Haydovchilarni yuklashda xato:", error);
+      return;
+    }
+
+    setDrivers(data || []);
+  }
+
+  loadDrivers();
+}, []);
+
+  async function addDriver(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
 
     if (!name.trim() || !phone.trim()) {
@@ -23,10 +43,35 @@ export default function DriversPage() {
       return;
     }
 
-    setDrivers([...drivers, { name, phone, car }]);
+    const { error } = await supabase
+  .from("drivers")
+  .insert([
+    {
+      name: name.trim(),
+      phone: phone.trim(),
+      car_model: car_model.trim(),
+    },
+  ]);
+
+if (error) {
+  alert("Xatolik: " + error.message);
+  return;
+}
+
+const { data, error: fetchError } = await supabase
+  .from("drivers")
+  .select("*")
+  .order("id", { ascending: false });
+
+if (fetchError) {
+  alert("Ro'yxatni yangilashda xatolik: " + fetchError.message);
+  return;
+}
+
+setDrivers(data || []);
     setName("");
-    setPhone("");
-    setCar("");
+setPhone("");
+setCar("");
   }
 
   return (
@@ -67,7 +112,7 @@ export default function DriversPage() {
 
         <input
           placeholder="Avtomobil modeli"
-          value={car}
+          value={car_model}
           onChange={(e) => setCar(e.target.value)}
           style={inputStyle}
         />
@@ -100,7 +145,7 @@ export default function DriversPage() {
         }}>
           <b>{driver.name}</b>
           <p>{driver.phone}</p>
-          <p>{driver.car || "Avtomobil ko‘rsatilmagan"}</p>
+          {driver.car_model || "Avtomobil ko‘rsatilmagan"}
         </div>
       ))}
     </main>
